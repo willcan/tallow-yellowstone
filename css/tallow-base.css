@@ -1,0 +1,165 @@
+/* ============================================================
+   TALLOW — Brand design system (shared across all sites)
+   Palette:  Tallow Gold #C8A96E · Deep Night #1C1C1A
+   Display:  Cormorant Garamond (Light for the wordmark)
+   Body:     Jost
+   Tagline:  "The oldest light."
+   ============================================================ */
+
+:root {
+  /* Brand */
+  --gold:      #C8A96E;
+  --gold-deep: #B0904F;
+  --gold-soft: #E4D3AE;
+  --night:     #1C1C1A;
+  --night-80:  #2B2B27;
+
+  /* Warm neutrals */
+  --cream:     #F6F1E7;
+  --cream-2:   #EFE7D6;
+  --sand:      #E7DCC5;
+  --ink:       #26251F;   /* body copy on light */
+  --muted:     #726B5B;   /* secondary copy */
+  --line:      rgba(28,28,26,.14);
+  --line-gold: rgba(200,169,110,.45);
+
+  /* Type */
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body:    "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Rhythm */
+  --wrap: 1180px;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --section-y: clamp(4.5rem, 10vw, 9rem);
+
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--body);
+  font-weight: 300;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  font-size: clamp(1rem, .55vw + .9rem, 1.075rem);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* --- Typography ------------------------------------------------ */
+h1, h2, h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.06;
+  margin: 0;
+  letter-spacing: .005em;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+h2 { font-size: clamp(2rem, 4vw, 3.25rem); }
+h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+
+p { margin: 0 0 1.1em; }
+
+/* Small-caps label used for section eyebrows & locations */
+.eyebrow {
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: .74rem;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin: 0 0 1.1rem;
+  display: inline-block;
+}
+
+/* The wordmark */
+.wordmark {
+  font-family: var(--display);
+  font-weight: 300;              /* Cormorant Garamond Light */
+  letter-spacing: .42em;
+  text-transform: uppercase;
+  line-height: 1;
+  padding-left: .42em;           /* optical balance for tracking */
+}
+
+/* --- Layout ---------------------------------------------------- */
+.wrap { width: min(var(--wrap), 100% - var(--gutter) * 2); margin-inline: auto; }
+.section { padding-block: var(--section-y); }
+.center { text-align: center; }
+
+.rule {
+  width: 56px; height: 1px; border: 0;
+  background: var(--gold);
+  margin: 1.5rem 0;
+}
+.center .rule { margin-inline: auto; }
+
+/* --- Buttons --------------------------------------------------- */
+.btn {
+  --bg: var(--night);
+  --fg: var(--cream);
+  display: inline-block;
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: .78rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--fg);
+  background: var(--bg);
+  padding: 1.05em 2.4em;
+  border: 1px solid var(--bg);
+  transition: background .4s var(--ease), color .4s var(--ease), border-color .4s var(--ease);
+  cursor: pointer;
+}
+.btn:hover { --bg: var(--gold); --fg: var(--night); border-color: var(--gold); }
+
+.btn--ghost {
+  --bg: transparent; --fg: var(--cream);
+  border-color: rgba(246,241,231,.55);
+}
+.btn--ghost:hover { --bg: var(--gold); --fg: var(--night); border-color: var(--gold); }
+
+.btn--gold { --bg: var(--gold); --fg: var(--night); border-color: var(--gold); }
+.btn--gold:hover { --bg: var(--night); --fg: var(--cream); border-color: var(--night); }
+
+/* --- Image placeholder (swap for real <img> later) ------------- */
+.ph {
+  position: relative;
+  background:
+    linear-gradient(135deg, var(--night) 0%, #34332c 55%, #4a4636 100%);
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: rgba(228,211,174,.7);
+  isolation: isolate;
+}
+.ph::after {
+  content: attr(data-label);
+  font-family: var(--body);
+  font-weight: 300;
+  font-size: .7rem;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  padding: .5em 1.1em;
+  border: 1px solid rgba(228,211,174,.35);
+}
+.ph--light {
+  background: linear-gradient(135deg, var(--cream-2), var(--sand));
+  color: var(--muted);
+}
+.ph--light::after { border-color: var(--line-gold); }
+
+/* --- Reveal on scroll ------------------------------------------ */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
