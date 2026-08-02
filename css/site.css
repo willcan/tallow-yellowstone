@@ -192,3 +192,10 @@ a.map-frame:hover .map-frame__cta { color: var(--night); }
   .tiles { grid-template-columns: 1fr; }
   .gallery .ph:first-child { aspect-ratio: 4/3; }
 }
+
+/* --- Property name lockup (name primary, "by Tallow" secondary) --- */
+.nav__brand-name { font-family: var(--display); font-weight: 500; font-size: 1.22rem; line-height: 1; letter-spacing: .01em; }
+.hero__by { font-family: var(--body); font-weight: 300; font-size: .82rem; letter-spacing: .05em; color: var(--gold-soft); margin: .7rem 0 1.5rem; }
+.hero__by .wordmark { font-size: .92rem; letter-spacing: .3em; padding-left: .3em; color: var(--gold); }
+.footer-brand { font-family: var(--display); font-size: 1.05rem; color: var(--cream); }
+.footer-by { font-family: var(--body); font-size: .66rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); margin-left: .4rem; }
